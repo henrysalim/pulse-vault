@@ -5,12 +5,15 @@ plugins {
   alias(libs.plugins.ksp)
   alias(libs.plugins.hilt)
   alias(libs.plugins.kotlin.serialization)
+  alias(libs.plugins.room)
 }
 
 android {
   namespace = "com.example.pulsevault"
   compileSdk {
-    version = release(37)
+    version = release(37) {
+      minorApiLevel = 1
+    }
   }
 
   defaultConfig {
@@ -38,6 +41,10 @@ android {
   buildFeatures {
     compose = true
   }
+}
+
+room {
+  schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
@@ -69,4 +76,12 @@ dependencies {
   implementation(libs.retrofit.core)
   implementation(libs.retrofit.converter.kotlinx.serialization)
   implementation(libs.kotlinx.serialization.json)
+
+  // Room
+  implementation(libs.androidx.room.runtime)
+  implementation(libs.androidx.room.ktx)
+  ksp(libs.androidx.room.compiler)
+
+  // DataStore
+  implementation(libs.androidx.datastore.preferences)
 }
